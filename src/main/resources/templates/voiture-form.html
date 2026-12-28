@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Véhicule')}"></head>
+<body><aside th:replace="~{fragments :: sidebar('voitures')}"></aside><main class="main">
+
+<header class="page-header"><div><h1 th:text="${voiture.id==null}?'Ajouter un véhicule':'Modifier le véhicule'"></h1><p>Renseignez les informations du véhicule.</p></div><a class="btn light" th:href="@{/voitures}">Retour au parc</a></header>
+<div th:replace="~{fragments :: messages}"></div><section class="panel form-panel"><form th:action="@{/voitures/save}" method="post"><input type="hidden" name="id" th:value="${voiture.id}"><div class="form-grid">
+<label>Immatriculation<input name="immatriculation" required th:value="${voiture.immatriculation}" placeholder="12345-A-6"></label>
+<label>Marque<input name="marque" required th:value="${voiture.marque}"></label><label>Modèle<input name="modele" required th:value="${voiture.modele}"></label>
+<label>Segment<select name="segment" required><option th:each="s:${segments}" th:value="${s}" th:text="${s}" th:selected="${s==voiture.segment}"></option></select></label>
+<label>Prix journalier (DH)<input type="number" min="0.01" step="0.01" name="prixJour" required th:value="${voiture.prixJour}"></label>
+<label>Disponibilité<select name="disponible"><option value="true" th:selected="${voiture.disponible}">Disponible</option><option value="false" th:selected="${!voiture.disponible}">Indisponible</option></select></label>
+</div><div class="form-actions"><a class="btn light" th:href="@{/voitures}">Annuler</a><button class="btn primary" type="submit">Enregistrer</button></div></form></section>
+
+</main></body></html>

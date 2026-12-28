@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Parc automobile')}"></head>
+<body><aside th:replace="~{fragments :: sidebar('voitures')}"></aside><main class="main">
+
+<header class="page-header"><div><h1>Parc automobile</h1><p>Gérez les véhicules, leur tarif et leur disponibilité.</p></div><a class="btn primary" th:href="@{/voitures/form}">+ Ajouter un véhicule</a></header>
+<div th:replace="~{fragments :: messages}"></div>
+<section class="panel"><form class="filters" method="get" th:action="@{/voitures}">
+ <label>Segment<select name="segment"><option value="">Tous les segments</option><option th:each="s : ${segments}" th:value="${s}" th:text="${s}" th:selected="${s==segment}"></option></select></label>
+ <label>Disponibilité<select name="dispo"><option value="">Toutes</option><option value="true" th:selected="${dispo=='true'}">Disponible</option><option value="false" th:selected="${dispo=='false'}">Indisponible</option></select></label>
+ <button class="btn primary" type="submit">Filtrer</button><a class="btn light" th:href="@{/voitures}">Réinitialiser</a></form>
+ <div class="panel-head"><h2>Véhicules <span class="count" th:text="${#lists.size(voitures)}"></span></h2></div>
+ <div class="table-wrap"><table><thead><tr><th>Véhicule</th><th>Immatriculation</th><th>Segment</th><th>Prix / jour</th><th>Disponibilité</th><th>Actions</th></tr></thead>
+ <tbody><tr th:each="v : ${voitures}"><td><div class="vehicle"><span class="vehicle-icon" th:text="${#strings.substring(v.marque,0,1)}"></span><div><b th:text="${v.nomComplet}"></b><small th:text="'ID '+${v.id}"></small></div></div></td><td class="plate" th:text="${v.immatriculation}"></td><td th:text="${v.segment}"></td><td class="strong" th:text="${#numbers.formatDecimal(v.prixJour,1,2)}+' DH'"></td><td><span class="status" th:classappend="${v.disponible}?'TERMINEE':'EN_COURS'" th:text="${v.disponible}?'Disponible':'Indisponible'"></span></td><td><div class="actions"><a class="btn small light" th:href="@{/voitures/form(id=${v.id})}">Modifier</a><form th:action="@{/voitures/{id}/delete(id=${v.id})}" method="post" onsubmit="return confirm('Supprimer ce véhicule ?')"><button class="btn small danger">Supprimer</button></form></div></td></tr>
+ <tr th:if="${#lists.isEmpty(voitures)}"><td colspan="6" class="empty">Aucun véhicule trouvé.</td></tr></tbody></table></div></section>
+
+</main></body></html>

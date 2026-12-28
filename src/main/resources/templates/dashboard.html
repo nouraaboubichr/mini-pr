@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Tableau de bord')}"></head>
+<body><aside th:replace="~{fragments :: sidebar('dashboard')}"></aside><main class="main">
+
+<header class="page-header"><div><div class="eyebrow">Gestion de l'agence</div><h1>Tableau de bord</h1><p>Suivi du parc, des contrats et des revenus.</p></div><a class="btn primary" th:href="@{/locations/form}">+ Nouvelle location</a></header>
+<section class="metrics">
+ <article class="metric"><span>Parc automobile</span><strong th:text="${totalVoitures}">6</strong><small>Véhicules enregistrés</small></article>
+ <article class="metric"><span>Disponibilité</span><strong th:text="${disponibles}">4</strong><small class="green">Véhicules disponibles</small></article>
+ <article class="metric"><span>Occupation</span><strong th:text="${occupation}+' %'">33 %</strong><small th:text="${actifs}+' contrats en cours'"></small><div class="meter"><i th:style="'width:'+ ${occupation} +'%'"></i></div></article>
+ <article class="metric revenue"><span>Revenus réalisés</span><strong><span th:text="${#numbers.formatDecimal(revenu,1,2)}">0</span> <small>DH</small></strong><small>Contrats terminés</small></article>
+</section>
+<div class="split">
+ <section class="panel"><div class="panel-head"><h2>Revenus par modèle</h2><span>DH</span></div><div class="stat-rows"><div class="stat-row" th:each="item : ${modeles}"><span th:text="${item.key}"></span><div class="stat-bar"><i th:style="'width:'+ ${revenu.signum()>0 ? item.value.doubleValue() * 100 / revenu.doubleValue() : 0} +'%'"></i></div><b th:text="${#numbers.formatDecimal(item.value,1,2)}"></b></div><p class="empty" th:if="${#maps.isEmpty(modeles)}">Aucun revenu enregistré.</p></div></section>
+ <section class="panel"><div class="panel-head"><h2>Revenus mensuels</h2><span>DH</span></div><div class="stat-rows"><div class="stat-row" th:each="item : ${mois}"><span th:text="${item.key}"></span><div class="stat-bar secondary"><i th:style="'width:'+ ${revenu.signum()>0 ? item.value.doubleValue() * 100 / revenu.doubleValue() : 0} +'%'"></i></div><b th:text="${#numbers.formatDecimal(item.value,1,2)}"></b></div><p class="empty" th:if="${#maps.isEmpty(mois)}">Aucun revenu enregistré.</p></div></section>
+</div>
+<section class="panel table-panel"><div class="panel-head"><h2>Locations récentes</h2><a class="text-link" th:href="@{/locations}">Toutes les locations →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Client</th><th>Véhicule</th><th>Début</th><th>Fin</th><th>Montant</th><th>Statut</th></tr></thead>
+<tbody><tr th:each="l : ${recentes}"><td class="strong" th:text="${l.client.nom}"></td><td th:text="${l.voiture.nomComplet}"></td><td th:text="${l.dateDebut}"></td><td th:text="${l.dateFin}"></td><td class="strong" th:text="${#numbers.formatDecimal(l.montantTotal,1,2)}+' DH'"></td><td><span class="status" th:classappend="${l.statut.name()}" th:text="${l.statut.libelle}"></span></td></tr></tbody></table></div></section>
+
+</main></body></html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Client')}"></head>
+<body><aside th:replace="~{fragments :: sidebar('clients')}"></aside><main class="main">
+
+<header class="page-header"><div><h1 th:text="${client.id==null}?'Ajouter un client':'Modifier le client'"></h1><p>Renseignez les informations du client.</p></div><a class="btn light" th:href="@{/clients}">Retour aux clients</a></header>
+<div th:replace="~{fragments :: messages}"></div><section class="panel form-panel"><form th:action="@{/clients/save}" method="post"><input type="hidden" name="id" th:value="${client.id}"><div class="form-grid">
+<label>Nom complet<input name="nom" required th:value="${client.nom}"></label><label>CIN<input name="cin" required th:value="${client.cin}"></label><label>Téléphone<input type="tel" name="telephone" required th:value="${client.telephone}"></label>
+</div><div class="form-actions"><a class="btn light" th:href="@{/clients}">Annuler</a><button class="btn primary" type="submit">Enregistrer</button></div></form></section>
+
+</main></body></html>

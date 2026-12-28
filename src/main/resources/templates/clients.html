@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Clients')}"></head>
+<body><aside th:replace="~{fragments :: sidebar('clients')}"></aside><main class="main">
+
+<header class="page-header"><div><h1>Clients</h1><p>Consultez et gérez les dossiers clients.</p></div><a class="btn primary" th:href="@{/clients/form}">+ Ajouter un client</a></header>
+<div th:replace="~{fragments :: messages}"></div>
+<section class="panel"><div class="panel-head"><h2>Clients <span class="count" th:text="${#lists.size(clients)}"></span></h2></div><div class="table-wrap"><table><thead><tr><th>Nom</th><th>CIN</th><th>Téléphone</th><th>Actions</th></tr></thead><tbody>
+<tr th:each="c : ${clients}"><td class="strong" th:text="${c.nom}"></td><td th:text="${c.cin}"></td><td th:text="${c.telephone}"></td><td><div class="actions"><a class="btn small light" th:href="@{/clients/form(id=${c.id})}">Modifier</a><form th:action="@{/clients/{id}/delete(id=${c.id})}" method="post" onsubmit="return confirm('Supprimer ce client ?')"><button class="btn small danger">Supprimer</button></form></div></td></tr><tr th:if="${#lists.isEmpty(clients)}"><td colspan="4" class="empty">Aucun client enregistré.</td></tr></tbody></table></div></section>
+
+</main></body></html>

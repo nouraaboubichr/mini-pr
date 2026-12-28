@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Contrat de location')}"></head>
+<body><aside th:replace="~{fragments :: sidebar('locations')}"></aside><main class="main">
+
+<header class="page-header"><div><h1 th:text="${location.id==null}?'Nouvelle location':'Modifier le contrat'"></h1><p>Le montant est calculé automatiquement selon la durée et le tarif journalier.</p></div><a class="btn light" th:href="@{/locations}">Retour aux locations</a></header>
+<div th:replace="~{fragments :: messages}"></div><section class="panel form-panel"><form th:action="@{/locations/save}" method="post" id="contract"><input type="hidden" name="id" th:value="${location.id}"><div class="form-grid">
+<label>Véhicule<select id="vehicle" name="voitureId" required><option value="">Sélectionner</option><option th:each="v:${voitures}" th:value="${v.id}" th:text="${v.nomComplet}+' · '+${v.prixJour}+' DH/j'+(${v.disponible}?'':' (indisponible)')" th:attr="data-price=${v.prixJour}" th:selected="${location.voiture!=null and v.id==location.voiture.id}"></option></select></label>
+<label>Client<select name="clientId" required><option value="">Sélectionner</option><option th:each="c:${clients}" th:value="${c.id}" th:text="${c.nom}" th:selected="${location.client!=null and c.id==location.client.id}"></option></select></label>
+<label>Date de début<input type="date" id="start" name="dateDebut" required th:value="${location.dateDebut}"></label><label>Date de fin<input type="date" id="end" name="dateFin" required th:value="${location.dateFin}"></label>
+<label>Statut<select name="statut" required><option th:each="s:${statuts}" th:value="${s.name()}" th:text="${s.libelle}" th:selected="${location.statut==s}"></option></select></label>
+<div class="estimate"><span>Estimation du montant</span><strong id="total">—</strong></div>
+</div><div class="form-actions"><a class="btn light" th:href="@{/locations}">Annuler</a><button class="btn primary" type="submit">Enregistrer le contrat</button></div></form></section>
+<script>const el=document.getElementById('vehicle'),start=document.getElementById('start'),end=document.getElementById('end'),total=document.getElementById('total');function calculate(){const price=Number(el.selectedOptions[0]?.dataset.price),days=(Date.parse(end.value)-Date.parse(start.value))/86400000;total.textContent=price>0&&days>0?(price*days).toLocaleString('fr-MA',{minimumFractionDigits:2,maximumFractionDigits:2})+' DH':'—'}[el,start,end].forEach(x=>x.addEventListener('change',calculate));calculate();</script>
+
+</main></body></html>

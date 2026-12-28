@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Locations')}"></head>
+<body><aside th:replace="~{fragments :: sidebar('locations')}"></aside><main class="main">
+
+<header class="page-header"><div><h1>Locations</h1><p>Gérez les contrats, les retours et les annulations.</p></div><a class="btn primary" th:href="@{/locations/form}">+ Nouvelle location</a></header>
+<div th:replace="~{fragments :: messages}"></div>
+<section class="panel"><form class="filters" method="get" th:action="@{/locations}"><label>Statut<select name="statut"><option value="">Tous les statuts</option><option th:each="s : ${statuts}" th:value="${s.name()}" th:text="${s.libelle}" th:selected="${s.name()==statut}"></option></select></label><label>Du<input type="date" name="debut" th:value="${debut}"></label><label>Au<input type="date" name="fin" th:value="${fin}"></label><button class="btn primary" type="submit">Filtrer</button><a class="btn light" th:href="@{/locations}">Réinitialiser</a></form>
+<div class="panel-head"><h2>Contrats <span class="count" th:text="${#lists.size(locations)}"></span></h2></div><div class="table-wrap"><table><thead><tr><th>Client / Véhicule</th><th>Début</th><th>Fin</th><th>Montant total</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+<tr th:each="l : ${locations}"><td><b th:text="${l.client.nom}"></b><small class="sub" th:text="${l.voiture.nomComplet}"></small></td><td th:text="${l.dateDebut}"></td><td th:text="${l.dateFin}"></td><td class="strong" th:text="${#numbers.formatDecimal(l.montantTotal,1,2)}+' DH'"></td><td><span class="status" th:classappend="${l.statut.name()}" th:text="${l.statut.libelle}"></span></td><td><div class="actions"><a class="btn small light" th:href="@{/locations/form(id=${l.id})}">Modifier</a><form th:if="${l.statut.name()=='EN_COURS'}" th:action="@{/locations/{id}/statut(id=${l.id})}" method="post"><input type="hidden" name="statut" value="TERMINEE"><button class="btn small good">Retour</button></form><form th:action="@{/locations/{id}/delete(id=${l.id})}" method="post" onsubmit="return confirm('Supprimer ce contrat ?')"><button class="btn small danger">Supprimer</button></form></div></td></tr>
+<tr th:if="${#lists.isEmpty(locations)}"><td colspan="6" class="empty">Aucun contrat trouvé.</td></tr></tbody></table></div></section>
+
+</main></body></html>

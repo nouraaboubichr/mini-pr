@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title th:text="${title} + ' | AutoLoc'">AutoLoc</title>
+ <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<aside th:fragment="sidebar(active)" class="sidebar">
+ <a class="brand" th:href="@{/}"><span class="brand-mark">AL</span><span>AutoLoc<small>Gestion de location</small></span></a>
+ <nav><a th:href="@{/}" th:classappend="${active == 'dashboard'} ? 'active'"><span class="nav-icon">▦</span>Tableau de bord</a>
+ <a th:href="@{/voitures}" th:classappend="${active == 'voitures'} ? 'active'"><span class="nav-icon">▤</span>Parc automobile</a>
+ <a th:href="@{/clients}" th:classappend="${active == 'clients'} ? 'active'"><span class="nav-icon">♙</span>Clients</a>
+ <a th:href="@{/locations}" th:classappend="${active == 'locations'} ? 'active'"><span class="nav-icon">▣</span>Locations</a></nav>
+ <div class="sidebar-footer"><span class="avatar">A</span><span>Agence AutoLoc<small>Espace de gestion</small></span></div>
+</aside>
+<div th:fragment="messages"><div class="alert success" th:if="${success}" th:text="${success}"></div><div class="alert error" th:if="${error}" th:text="${error}"></div></div>
+</body></html>

@@ -56,3 +56,9 @@ playwright install chromium
 python tests/smoke.py
 ```
 Le scénario vérifie les pages, filtres, créations, modifications, montant automatique, refus de double location, retour et suppressions. Il doit être exécuté sur une base de démonstration neuve.
+<img width="715" height="460" alt="image" src="https://github.com/user-attachments/assets/d456a037-2780-4b34-bd73-fa38a1d8bea2" />
+<img width="717" height="453" alt="image" src="https://github.com/user-attachments/assets/79bfd3c2-dbe2-4686-b3f2-a287a76c63cb" />
+<img width="713" height="458" alt="image" src="https://github.com/user-attachments/assets/656c3aab-2cae-477c-a817-55a43755a93e" />
+
+
+
